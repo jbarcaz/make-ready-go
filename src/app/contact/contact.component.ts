@@ -44,7 +44,7 @@ export class ContactComponent {
     }
 
     // Honeypot spam protection
-    if (form.value.company) {
+    if (form.value.mrgTrapField) {
       return;
     }
 

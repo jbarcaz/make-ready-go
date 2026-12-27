@@ -73,7 +73,7 @@ export class Quote {
     }
 
     // Honeypot spam protection
-    if (form.value.companyTrap) {
+    if (form.value.mrgTrapField) {
       return;
     }
 

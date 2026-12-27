@@ -39,7 +39,7 @@
         >
           <input
             type="text"
-            name="company"
+            name="mrgTrapField"
             ngModel
             class="honeypot"
             autocomplete="off"
@@ -62,7 +62,7 @@
                 minlength="2"
               />
               <mat-icon matPrefix>person</mat-icon>
-              <mat-error *ngIf="contactForm.submitted && contactForm.controls['name']?.invalid">
+              <mat-error *ngIf="(contactForm.submitted || contactForm.controls['name']?.touched) && contactForm.controls['name']?.invalid">
                 Name is required
               </mat-error>
             </mat-form-field>
@@ -80,7 +80,7 @@
                 maxlength="14"
               />
               <mat-icon matPrefix>phone</mat-icon>
-              <mat-error *ngIf="contactForm.submitted && contactForm.controls['phone']?.invalid">
+              <mat-error *ngIf="(contactForm.submitted || contactForm.controls['phone']?.touched) && contactForm.controls['phone']?.invalid">
                 Enter a valid phone number
               </mat-error>
             </mat-form-field>
@@ -92,7 +92,7 @@
                 <mat-option value="Outside Texas">Outside Texas</mat-option>
               </mat-select>
               <mat-icon matPrefix>location_on</mat-icon>
-              <mat-error *ngIf="contactForm.submitted && contactForm.controls['serviceArea']?.invalid">
+              <mat-error *ngIf="(contactForm.submitted || contactForm.controls['serviceArea']?.touched) && contactForm.controls['serviceArea']?.invalid">
                 Select a service location
               </mat-error>
             </mat-form-field>
@@ -119,7 +119,7 @@
                 required
                 minlength="10"
               ></textarea>
-              <mat-error *ngIf="contactForm.submitted && contactForm.controls['message']?.invalid">
+              <mat-error *ngIf="(contactForm.submitted || contactForm.controls['message']?.touched) && contactForm.controls['message']?.invalid">
                 Message must be at least 10 characters
               </mat-error>
             </mat-form-field>
