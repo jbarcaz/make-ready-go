@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { RouterLink } from "@angular/router";
+import { CarouselComponent, CarouselImage } from "../carousel/carousel";
 import { GoogleReviewsComponent } from "../google-reviews/google-reviews.component";
 
 @Component({
@@ -11,6 +12,7 @@ import { GoogleReviewsComponent } from "../google-reviews/google-reviews.compone
     MatButtonModule,
     MatIconModule,
     RouterLink,
+    CarouselComponent,
     GoogleReviewsComponent,
   ],
   templateUrl: "./home.component.html",
@@ -18,6 +20,16 @@ import { GoogleReviewsComponent } from "../google-reviews/google-reviews.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  // To add a photo, put it in src/assets/images and add a line here.
+  // "position" picks the visible part of tall photos: 0% is the top, 100% the bottom.
+  readonly heroImages: CarouselImage[] = [
+    { src: "assets/images/mkready7.jpeg", alt: "Clean, move-in-ready apartment kitchen and living area", position: "50% 70%" },
+    { src: "assets/images/mkready1.jpeg", alt: "Make Ready Go crew member clearing out a vacant apartment", position: "50% 48%" },
+    { src: "assets/images/mkready6.jpeg", alt: "Crew member deep cleaning an oven and cooktop", position: "50% 58%" },
+    { src: "assets/images/mkready2.jpeg", alt: "Crew member unloading a trailer of trash-out debris", position: "50% 27%" },
+    { src: "assets/images/mkready5.jpeg", alt: "Crew member repairing an apartment door", position: "50% 76%" },
+  ];
+
   readonly heroPoints = [
     "Built for apartment communities and property managers",
     "Fast support for vacant units and tight turn windows",
