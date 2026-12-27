@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -26,6 +26,8 @@ import emailjs from 'emailjs-com';
   styleUrl: './quote.css',
 })
 export class Quote {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   loading = false;
   success = false;
   error = false;
@@ -37,6 +39,8 @@ export class Quote {
     'Make Ready – Full Service',
     'Trash Out',
     'Grounds',
+    'Housekeeping',
+    'Trash Valet',
     'Appliance Moving',
     'Maintenance',
     'Other'
@@ -63,6 +67,10 @@ export class Quote {
 
   sendQuoteRequest(form: NgForm): void {
     if (form.invalid) {
+      // Submitting reveals the error messages; take the visitor to the first one.
+      this.host.nativeElement
+        .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid, mat-select.ng-invalid')
+        ?.focus();
       return;
     }
 
@@ -89,14 +97,15 @@ export class Quote {
         phone: form.value.phone,
         message:
           `Quote Request\n` +
-          `Company: ${form.value.company}\n` +
+          `Company: ${form.value.company || 'Not provided'}\n` +
           `Email: ${form.value.email}\n` +
           `Property Address: ${form.value.propertyAddress}\n` +
           `Property State: ${form.value.propertyState}\n` +
           `Service Type: ${form.value.serviceType}\n` +
-          `Bedrooms: ${form.value.bedrooms}\n` +
+          `Bedrooms: ${form.value.bedrooms || 'Not provided'}\n` +
           `Timeline/Urgency: ${form.value.timeline}\n` +
-          `Property Type: ${form.value.propertyType}`
+          `Property Type: ${form.value.propertyType}\n` +
+          `Notes: ${form.value.notes || 'None'}`
       },
       'HRChD0YVgF_H1qNoN'
     )

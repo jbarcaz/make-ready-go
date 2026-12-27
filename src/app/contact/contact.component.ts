@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -26,6 +26,7 @@ import emailjs from 'emailjs-com';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   loading = false;
   success = false;
@@ -34,6 +35,10 @@ export class ContactComponent {
 
   sendEmail(form: NgForm): void {
     if (form.invalid) {
+      // Submitting reveals the error messages; take the visitor to the first one.
+      this.host.nativeElement
+        .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid, mat-select.ng-invalid')
+        ?.focus();
       return;
     }
 

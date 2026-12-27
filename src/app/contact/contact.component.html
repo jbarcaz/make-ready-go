@@ -133,7 +133,7 @@
                 mat-flat-button
                 class="submit-btn"
                 type="submit"
-                [disabled]="loading || contactForm.invalid || contactForm.controls['serviceArea']?.value === 'Outside Texas'"
+                [disabled]="loading"
               >
                 {{ loading ? 'Sending…' : 'Request a Quick Call Back' }}
               </button>

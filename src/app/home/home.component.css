@@ -7,8 +7,7 @@
 
 .hero-section,
 .content-section,
-.final-cta,
-.proof-strip {
+.final-cta {
   animation: fade-up 480ms ease both;
 }
 
@@ -25,8 +24,6 @@
 .section-heading,
 .services-copy,
 .services-panel,
-.proof-item,
-.benefit-card,
 .process-card,
 .faq-card {
   min-width: 0;
@@ -54,7 +51,6 @@
 .section-heading p,
 .services-copy p,
 .faq-card p,
-.benefit-card p,
 .process-card p,
 .visual-caption p,
 .final-cta p {
@@ -172,8 +168,6 @@
 
 .hero-card,
 .stats-card,
-.proof-strip,
-.benefit-card,
 .process-card,
 .services-panel,
 .faq-card,
@@ -339,57 +333,10 @@
   line-height: 1.4;
 }
 
-.proof-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-strong);
-}
-
-.proof-item strong,
 .section-heading h2,
 .services-copy h2,
 .final-cta h2 {
   color: var(--heading);
-}
-
-.proof-item strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 1.05rem;
-}
-
-.proof-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.proof-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-  flex: 0 0 auto;
-}
-
-.proof-icon mat-icon,
-.benefit-icon mat-icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
-}
-
-.proof-item span {
-  color: var(--text-muted);
-  line-height: 1.55;
-  font-size: 0.95rem;
 }
 
 .content-section {
@@ -407,134 +354,6 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
   gap: 24px;
   align-items: start;
-}
-
-.certificate-section {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: 24px;
-  align-items: center;
-  padding: 28px;
-  border-radius: 30px;
-  background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--primary-soft) 64%, transparent), transparent 44%),
-    linear-gradient(180deg, color-mix(in srgb, var(--surface-accent) 38%, transparent), var(--surface-strong));
-}
-
-.certificate-copy,
-.certificate-grid,
-.certificate-card,
-.certificate-frame,
-.certificate-card-copy {
-  min-width: 0;
-}
-
-.certificate-copy {
-  max-width: 55ch;
-}
-
-.certificate-copy h2 {
-  margin: 12px 0;
-  color: var(--heading);
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  max-width: 18ch;
-}
-
-.certificate-copy p {
-  color: var(--text-muted);
-  font-size: 0.98rem;
-  line-height: 1.66;
-  max-width: 50ch;
-}
-
-.certificate-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.certificate-card {
-  display: grid;
-  grid-template-columns: minmax(96px, 108px) minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-  padding: 14px;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
-}
-
-.certificate-frame {
-  position: relative;
-  overflow: hidden;
-  padding: 8px;
-  border-radius: 18px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface) 96%, white 4%),
-    color-mix(in srgb, var(--surface-accent) 48%, var(--surface))
-  );
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
-}
-
-.certificate-frame::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
-  pointer-events: none;
-}
-
-.certificate-frame img {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 12px 24px rgba(23, 50, 77, 0.12);
-}
-
-.certificate-card-copy {
-  display: grid;
-  gap: 8px;
-}
-
-.certificate-card-copy h3 {
-  margin: 0;
-  color: var(--heading);
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.certificate-card-copy p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-[data-theme="dark"] .certificate-section {
-  background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--primary-soft) 94%, transparent), transparent 46%),
-    linear-gradient(180deg, color-mix(in srgb, var(--surface-accent) 62%, transparent), color-mix(in srgb, var(--surface-strong) 94%, transparent));
-}
-
-[data-theme="dark"] .certificate-card {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-}
-
-[data-theme="dark"] .certificate-frame {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-panel) 96%, transparent),
-    color-mix(in srgb, var(--surface-accent) 72%, var(--surface))
-  );
 }
 
 .trust-heading {
@@ -586,13 +405,6 @@
   max-width: 760px;
 }
 
-.section-intro-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
-  gap: 24px;
-  align-items: start;
-}
-
 .section-heading h2,
 .services-copy h2,
 .final-cta h2 {
@@ -606,70 +418,6 @@
   max-width: 58ch;
 }
 
-.intro-bullets {
-  display: grid;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 24px;
-  background: var(--surface-strong);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
-}
-
-.intro-bullet {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--text);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.intro-bullet mat-icon {
-  color: var(--primary);
-  flex: 0 0 auto;
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-}
-
-.benefit-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 26px;
-}
-
-.benefit-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 20px 18px;
-  border-radius: 24px;
-}
-
-.benefit-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-  flex: 0 0 auto;
-}
-
-.benefit-card h3 {
-  margin: 0 0 8px;
-  color: var(--heading);
-  font-size: 1.02rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.benefit-grid,
 .process-grid,
 .faq-list {
   display: grid;
@@ -778,8 +526,7 @@
 
 @media (max-width: 1100px) {
   .hero-section,
-  .services-section,
-  .certificate-section {
+  .services-section {
     grid-template-columns: 1fr;
   }
 
@@ -787,34 +534,18 @@
     max-width: 13ch;
   }
 
-  .section-intro-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .trust-overview,
-  .section-intro-layout {
+  .trust-overview {
     grid-template-columns: 1fr;
   }
 
   .trust-stats,
-  .benefit-list,
-  .benefit-grid,
   .process-grid,
-  .faq-list,
-  .proof-strip {
+  .faq-list {
     grid-template-columns: 1fr;
   }
 
   .hero-card-primary {
     min-height: 0;
-  }
-
-  .certificate-copy h2 {
-    max-width: none;
-  }
-
-  .certificate-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -888,43 +619,8 @@
   }
 
   .content-section,
-  .proof-strip,
   .final-cta {
     padding: 22px 18px;
-  }
-
-  .section-intro-layout {
-    gap: 18px;
-  }
-
-  .certificate-section {
-    gap: 18px;
-    padding: 22px 18px;
-  }
-
-  .certificate-card {
-    grid-template-columns: minmax(92px, 104px) minmax(0, 1fr);
-    padding: 14px;
-  }
-
-  .certificate-frame {
-    padding: 7px;
-    border-radius: 16px;
-  }
-
-  .certificate-copy h2 {
-    font-size: clamp(1.4rem, 6vw, 2rem);
-    max-width: none;
-  }
-
-  .certificate-copy p,
-  .certificate-card-copy p {
-    font-size: 0.92rem;
-  }
-
-  .intro-bullets {
-    padding: 16px;
-    border-radius: 20px;
   }
 
   .compact-section {
@@ -967,9 +663,6 @@
 
   .hero-text,
   .section-heading p,
-  .proof-item span,
-  .benefit-card p,
-  .intro-bullet,
   .hero-point span {
     font-size: 0.95rem;
     line-height: 1.55;
@@ -981,36 +674,11 @@
 
   .hero-info-card,
   .content-section,
-  .proof-strip,
   .final-cta {
     padding: 18px 16px;
     border-radius: 22px;
   }
 
-  .certificate-section {
-    padding: 18px 16px;
-  }
-
-  .certificate-card {
-    grid-template-columns: minmax(82px, 96px) minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .certificate-card-copy h3 {
-    font-size: 0.96rem;
-  }
-
-  .certificate-frame {
-    padding: 6px;
-    border-radius: 14px;
-  }
-
-  .certificate-copy p,
-  .certificate-card-copy p {
-    font-size: 0.88rem;
-  }
-
-  .benefit-card,
   .process-card,
   .faq-card {
     padding: 18px;
@@ -1023,22 +691,12 @@
     line-height: 1.08;
   }
 
-  .proof-item {
-    gap: 12px;
-  }
-
-  .intro-bullets {
-    padding: 14px;
-  }
-
   .trust-stat-card,
   .trust-stat-card {
     padding: 18px 16px;
     border-radius: 22px;
   }
 
-  .proof-icon,
-  .benefit-icon,
   .step-number,
   .service-icon {
     width: 38px;
@@ -1048,4 +706,8 @@
   .service-row {
     padding: 14px 8px;
   }
+}
+
+.services-copy .primary-btn {
+  margin-top: 20px;
 }

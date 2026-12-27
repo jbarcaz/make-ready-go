@@ -191,6 +191,10 @@
   line-height: 1.3;
 }
 
+:host {
+  --mat-form-field-outlined-container-shape: 16px;
+}
+
 :host ::ng-deep .mat-mdc-text-field-wrapper {
   border-radius: 16px;
   background: var(--field-bg);
@@ -342,6 +346,11 @@
 }
 
 @media (max-width: 640px) {
+  /* Phone visitors should reach the form right away. */
+  .quote-highlights {
+    display: none;
+  }
+
   .page-container {
     padding: 0;
   }
@@ -385,7 +394,6 @@
 
   .section-label p,
   .submit-note,
-  .highlight-card span,
   .trust-row {
     font-size: 0.92rem;
   }

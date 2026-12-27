@@ -64,11 +64,8 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="grid-item">
-            <mat-label>Company / Property Name</mat-label>
-            <input matInput name="company" ngModel required minlength="2" />
-            <mat-error *ngIf="(quoteForm.submitted || quoteForm.controls['company']?.touched) && quoteForm.controls['company']?.invalid">
-              Company is required
-            </mat-error>
+            <mat-label>Company / Property Name (optional)</mat-label>
+            <input matInput name="company" ngModel />
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="grid-item">
@@ -178,15 +175,12 @@
           -->
 
           <mat-form-field appearance="outline" class="grid-item">
-            <mat-label>Number of Bedrooms</mat-label>
-            <mat-select name="bedrooms" ngModel required>
+            <mat-label>Bedrooms (optional)</mat-label>
+            <mat-select name="bedrooms" ngModel>
               <mat-option *ngFor="let bedroom of bedroomOptions" [value]="bedroom">
                 {{ bedroom }}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="(quoteForm.submitted || quoteForm.controls['bedrooms']?.touched) && quoteForm.controls['bedrooms']?.invalid">
-              Select number of bedrooms
-            </mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="grid-item">
@@ -200,6 +194,11 @@
               Select a timeline
             </mat-error>
           </mat-form-field>
+
+          <mat-form-field appearance="outline" class="grid-item grid-span-2">
+            <mat-label>Anything else we should know? (optional)</mat-label>
+            <textarea matInput name="notes" ngModel rows="3"></textarea>
+          </mat-form-field>
         </div>
       </div>
 
@@ -207,7 +206,7 @@
         <p class="submit-note">Once you send this, we will review the request and follow up with pricing and next steps.</p>
 
         <div class="button-row">
-          <button class="submit-btn" type="submit" [disabled]="loading || quoteForm.invalid || quoteForm.controls['propertyState']?.value === 'Outside Texas'">
+          <button class="submit-btn" type="submit" [disabled]="loading">
             {{ loading ? 'Sending...' : 'Request My Quote' }}
           </button>
         </div>

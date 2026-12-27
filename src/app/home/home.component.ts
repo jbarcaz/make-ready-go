@@ -42,57 +42,10 @@ export class HomeComponent {
     { value: "Clear", label: "communication from quote to completion" },
   ];
 
-  readonly proofItems = [
-    {
-      icon: "schedule",
-      title: "Turn units faster",
-      description: "Keep vacant units moving toward make-ready and move-in without unnecessary delay.",
-    },
-    {
-      icon: "verified_user",
-      title: "Know what is happening",
-      description: "Get clear scope, pricing, and next steps instead of chasing for updates.",
-    },
-    {
-      icon: "apartment",
-      title: "Built for multifamily teams",
-      description: "Designed around occupancy pressure, leasing deadlines, and property operations.",
-    },
-    {
-      icon: "support_agent",
-      title: "Professional follow-through",
-      description: "Responsive service that helps your team look organized and in control.",
-    },
-  ];
-
   readonly trustStats = [
     { value: "500+", label: "units supported across make-ready and turn services" },
     { value: "24-48 hr", label: "typical response window for active turn needs" },
     { value: "Texas", label: "service area for apartment communities and multifamily teams" },
-  ];
-
-  readonly benefits = [
-    {
-      icon: "bolt",
-      title: "Quick response when units open up",
-      description: "Move from vacancy to action faster with a team that is built around apartment turn timelines.",
-    },
-    {
-      icon: "chat",
-      title: "Fewer update requests from your office",
-      description: "Clear scope, communication, and next steps help your staff spend less time chasing vendors.",
-    },
-    {
-      icon: "fact_check",
-      title: "Work that supports leasing readiness",
-      description: "Cleaner presentation and dependable follow-through help units show better and get back on the market sooner.",
-    },
-  ];
-
-  readonly sectionPoints = [
-    "Cleaner units that are ready to show sooner",
-    "Clear updates without constant vendor follow-up",
-    "Reliable support during busy leasing windows",
   ];
 
   readonly steps = [
